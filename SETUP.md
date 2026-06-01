@@ -15,9 +15,14 @@ with that exact name:
 
 ```bash
 git clone <your-fork-url> ~/JobHunt
-cd ~/JobHunt/app
-npm install
 ```
+
+Then start the app the easy way — **double-click `start.command`** (macOS) or
+**`start.bat`** (Windows) inside the `JobHunt` folder. The first launch installs
+everything and opens your browser to http://localhost:3737 automatically.
+(Terminal alternative: `cd ~/JobHunt && ./start.sh`.)
+
+From now on, opening the app = double-click that file. No terminal needed.
 
 ## 2. Put in your resume
 

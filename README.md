@@ -46,10 +46,18 @@ The agents are driven entirely by `config/hunt-profile.md` and `master/resume.md
 
 ```bash
 git clone <your-fork-url> ~/JobHunt   # clone INTO ~/JobHunt (paths assume this)
-cd ~/JobHunt/app
-npm install
-npm run dev                            # open http://localhost:3737
 ```
+
+Then **start it with one tap** — no terminal needed after this:
+
+- **macOS:** double-click **`start.command`** in the `JobHunt` folder.
+  (First time, macOS may block it: right-click → Open → Open.)
+- **Windows:** double-click **`start.bat`**.
+- **Any system / terminal:** `cd ~/JobHunt && ./start.sh`
+
+The first launch installs everything (one-time, ~1–2 min), then your browser
+opens to **http://localhost:3737** automatically. Keep the little window that
+pops up open while you use the app; close it to stop.
 
 Then follow **[SETUP.md](SETUP.md)** to drop in your resume and run your first
 search. Full setup is ~15 minutes.
