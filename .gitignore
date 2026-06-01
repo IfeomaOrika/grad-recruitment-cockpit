@@ -1,0 +1,30 @@
+# --- Dependencies / build ---
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# --- Env / secrets ---
+.env
+.env.*
+*.pem
+
+# --- OS / editor ---
+.DS_Store
+*.log
+.tmp/
+
+# --- Your personal data: keep it OFF GitHub ---
+# The researcher and tailor write real, personal output into these folders.
+# Only the .gitkeep placeholders are tracked. If you WANT to back up your real
+# data, push it to a PRIVATE repo only.
+/postings/*
+!/postings/.gitkeep
+/applications/*
+!/applications/.gitkeep
+
+# Resume PDFs and exports (the master/resume.md template IS tracked, on purpose)
+*.pdf
+*.docx
+</content>

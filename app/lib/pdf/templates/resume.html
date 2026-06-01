@@ -1,0 +1,88 @@
+<!--
+  Reference / demo HTML for the resume PDF template.
+
+  This is a SAMPLE rendering meant for designers + reviewers — open it
+  directly in a browser to inspect the layout. The live template that
+  renders generated PDFs is `./resume.ts` (renderResumeHtml). Keep CSS
+  in this file in sync with the CSS in `resume.ts`.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Resume — sample</title>
+  <style>
+    @page { size: A4; margin: 0.7in; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.42;
+      color: #1a1a1a;
+    }
+    .header { text-align: center; margin-bottom: 18pt; }
+    .header .name { font-size: 22pt; font-weight: 700; margin: 0 0 2pt 0; line-height: 1.1; }
+    .header .role { font-size: 11.5pt; font-weight: 500; color: #333; margin: 0 0 6pt 0; }
+    .header .contact { font-size: 9.5pt; color: #444; margin: 0; }
+    section.block { margin-top: 12pt; }
+    section.block:first-of-type { margin-top: 0; }
+    section.block > h2 {
+      font-size: 11pt; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.6pt; margin: 0 0 4pt 0; padding: 0 0 3pt 0;
+      border-bottom: 0.5pt solid #1a1a1a;
+    }
+    section.block p { margin: 6pt 0 0 0; }
+    section.block ul.simple { list-style: disc; padding-left: 16pt; margin: 6pt 0 0 0; }
+    section.block ul.simple > li { margin: 2pt 0; }
+    .exp { display: grid; grid-template-columns: 22% 78%; column-gap: 10pt; margin-top: 9pt; page-break-inside: avoid; }
+    .exp .left { font-size: 9.5pt; color: #444; padding-top: 1pt; }
+    .exp .left .date { font-weight: 600; color: #1a1a1a; display: block; }
+    .exp .left .loc { display: block; margin-top: 2pt; color: #666; font-size: 9pt; }
+    .exp .right .role { font-weight: 700; font-size: 10.5pt; margin: 0; }
+    .exp .right .company { font-style: italic; color: #333; font-size: 10pt; margin: 1pt 0 0 0; }
+    .exp .right ul { list-style: disc; padding-left: 14pt; margin: 5pt 0 0 0; }
+    .exp .right ul > li { margin: 1.5pt 0; }
+    strong { font-weight: 700; }
+    em { font-style: italic; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="name">Your Name</h1>
+    <p class="role">Product Manager</p>
+    <p class="contact">you@example.com · https://www.linkedin.com/in/your-handle/ · Your City, Country (remote)</p>
+  </header>
+
+  <section class="block">
+    <h2>Summary</h2>
+    <p>Product Manager with 5+ years owning complex, multi-stakeholder systems across marketplaces, B2B SaaS, and platform integrations.</p>
+  </section>
+
+  <section class="block">
+    <h2>Core Skills</h2>
+    <ul class="simple">
+      <li><strong>Platforms, APIs &amp; Integrations:</strong> Multi-tenant SaaS, third-party API integration.</li>
+      <li><strong>Marketplace &amp; Real-World Operations:</strong> Two-sided marketplaces, fulfillment workflows.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Professional Experience</h2>
+    <div class="exp">
+      <div class="left">
+        <span class="date">2025 – Present</span>
+        <span class="loc">Remote, US</span>
+      </div>
+      <div class="right">
+        <p class="role">Growth Product Manager</p>
+        <p class="company"><em>SearchAtlas</em></p>
+        <ul>
+          <li>Owned end-to-end activation, retention, and monetization for a multi-tenant platform.</li>
+          <li>Shipped a gamified onboarding loop that cut time-to-activation from 5 days to 2.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
