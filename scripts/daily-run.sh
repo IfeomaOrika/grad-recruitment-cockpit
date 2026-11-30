@@ -37,8 +37,12 @@ cd "$JOBHUNT"
 
 echo "=== $(date '+%Y-%m-%d %H:%M:%S %Z') daily-run start ===" >> "$LOG"
 
-# Run the researcher non-interactively. The hunt-profile + agent definition handle the rest.
+# Run the researcher non-interactively. The hunt-profile + agent definition handle
+# the rest. `< /dev/null` stops Claude Code waiting on stdin (it isn't being piped
+# anything). Tool permissions come from .claude/settings.json (committed), which
+# applies because this folder is trusted.
 "$CLAUDE" -p "Run the job-researcher subagent to find today's graduate recruitment opportunities per the hunt profile and write the digest to postings/$TODAY.md. Read $JOBHUNT/config/hunt-profile.md and $JOBHUNT/.claude/agents/job-researcher.md to understand the rules. Don't ask me anything, just run it." \
+  < /dev/null \
   >> "$LOG" 2>&1 || echo "claude -p exited non-zero, see log" >> "$LOG"
 
 # Open the digest locally.
