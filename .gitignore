@@ -27,4 +27,14 @@ build/
 # Resume PDFs and exports (the master/resume.md template IS tracked, on purpose)
 *.pdf
 *.docx
+
+# --- Local database + generated state ---
+/data/
+*.db
+*.db-wal
+*.db-shm
+
+# --- Your personal eligibility profile: keep it OFF GitHub ---
+# The .example.md template IS tracked; your real profile is not.
+/config/eligibility-profile.md
 </content>

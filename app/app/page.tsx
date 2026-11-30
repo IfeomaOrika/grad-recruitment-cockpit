@@ -1,5 +1,6 @@
 import { todayDigest } from "@/lib/postings";
 import { loadStatus } from "@/lib/status";
+import { DIGEST_TIME_LABEL } from "@/lib/config";
 import { RoleCard } from "@/components/RoleCard";
 import { RunNowButton } from "@/components/RunNowButton";
 
@@ -28,7 +29,7 @@ export default async function TodayPage() {
         <div className="rounded-lg border border-dashed border-zinc-300 bg-white p-10 text-center">
           <p className="text-zinc-700">No digest for {date} yet.</p>
           <p className="mt-1 text-sm text-zinc-500">
-            The daily run fires at 07:00 WAT.
+            The daily run fires at {DIGEST_TIME_LABEL}.
           </p>
           <div className="mt-4">
             <RunNowButton />

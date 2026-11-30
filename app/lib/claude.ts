@@ -7,12 +7,9 @@ import {
   MASTER_RESUME,
   TAILOR_AGENT,
 } from "./paths";
+import { CLAUDE_BIN, CLI_TIMEOUT_MS } from "./config";
 import type { ParsedRole, AdjacencyAnswer } from "./types";
 
-const CLAUDE_BIN = "/opt/homebrew/bin/claude";
-// Tailor passes against the full system prompt (hunt profile + master resume +
-// tailor agent) routinely run 60-180s on Opus. Give comfortable headroom.
-const CLI_TIMEOUT_MS = 240_000;
 const CLI_MAX_BUFFER = 8 * 1024 * 1024;
 
 /**

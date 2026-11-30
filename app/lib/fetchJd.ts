@@ -13,8 +13,8 @@
  */
 
 import { execFile } from "node:child_process";
-import os from "node:os";
 import path from "node:path";
+import { SCRIPTS_DIR } from "./paths";
 
 const USER_AGENT =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
@@ -44,12 +44,7 @@ const SPA_SHELL_MARKERS: RegExp[] = [
   /<div\s+id=["']root["'][^>]*>\s*(?:<style[^>]*>[\s\S]*?<\/style>\s*)+<\/div>/i,
 ];
 
-const FETCH_RENDERED_SCRIPT = path.join(
-  os.homedir(),
-  "JobHunt",
-  "scripts",
-  "fetch-rendered.mjs",
-);
+const FETCH_RENDERED_SCRIPT = path.join(SCRIPTS_DIR, "fetch-rendered.mjs");
 
 type RenderedFetchPayload = {
   url: string;

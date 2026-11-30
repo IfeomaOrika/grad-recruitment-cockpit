@@ -3,8 +3,9 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PM Job Hunt",
-  description: "Local job-hunt cockpit for your job search.",
+  title: "Grad Recruitment Cockpit",
+  description:
+    "Personal graduate recruitment intelligence and application manager.",
 };
 
 export default function RootLayout({
@@ -18,7 +19,7 @@ export default function RootLayout({
         <header className="border-b border-zinc-200 bg-white">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
             <Link href="/" className="font-semibold tracking-tight">
-              PM Job Hunt
+              Grad Recruitment Cockpit
             </Link>
             <nav className="flex items-center gap-6 text-sm">
               <Link href="/" className="text-zinc-600 hover:text-black">
