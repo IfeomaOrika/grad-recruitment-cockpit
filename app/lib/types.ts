@@ -23,6 +23,26 @@ export type ParsedRole = {
   flags: string[];
   // Raw markdown of the section, for the JD
   raw_markdown: string;
+  // --- Graduate-recruitment fields (Phase 1). All optional so older data-role
+  // digests still parse. Single-value unless noted. ---
+  sector?: string | null;
+  programme_type?: string | null;
+  genuine_raw?: string | null; // e.g. "Yes (high)"
+  relocation?: string | null;
+  required_degree?: string | null;
+  acceptable_disciplines?: string | null;
+  min_grade?: string | null;
+  graduation_year_rule?: string | null;
+  nysc_rule?: string | null;
+  age_limit?: string | null;
+  experience_required?: string | null;
+  citizenship_residency?: string | null;
+  recruitment_period?: string | null;
+  opening_date_raw?: string | null;
+  closing_date_raw?: string | null;
+  cycle_status?: string | null;
+  official_url?: string | null;
+  date_last_verified?: string | null;
 };
 
 export type RoleStatus = {

@@ -17,6 +17,10 @@ if [ -n "${JOBHUNT_CLAUDE_BIN:-}" ]; then
   CLAUDE="$JOBHUNT_CLAUDE_BIN"
 elif command -v claude >/dev/null 2>&1; then
   CLAUDE="$(command -v claude)"
+elif [ -x "$HOME/.local/bin/claude" ]; then
+  CLAUDE="$HOME/.local/bin/claude"
+elif [ -x "$HOME/.claude/local/claude" ]; then
+  CLAUDE="$HOME/.claude/local/claude"
 elif [ -x "/opt/homebrew/bin/claude" ]; then
   CLAUDE="/opt/homebrew/bin/claude"
 elif [ -x "/usr/local/bin/claude" ]; then

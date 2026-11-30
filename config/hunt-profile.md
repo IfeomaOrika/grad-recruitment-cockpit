@@ -1,118 +1,100 @@
----
-owner: <YOUR NAME>            # ← EDIT
-last_updated: <YYYY-MM-DD>     # ← EDIT
----
+# Hunt profile — Graduate Recruitment
 
-# Hunt Profile — locked parameters
+This file is authoritative. The researcher and the rest of the system follow the
+rules here. Edit it to change what gets discovered.
 
-This is the single most important file in the whole system. **All three agents
-(researcher, ATS screener, tailor) MUST read this file before acting.** Change
-the rules here and the whole hunt re-targets — you almost never need to edit the
-agent files themselves.
+## Who this is for
 
-> This starter ships pre-configured for **Data roles** (Data Analyst, Data
-> Engineer, Analytics Engineer). Every line marked `← EDIT` is yours to change.
+A 2025 law graduate in Nigeria, currently serving NYSC, looking for graduate
+recruitment programmes at Nigerian and international employers. The goal is to
+find genuine graduate schemes, judge eligibility, and track when to apply, not to
+collect ordinary job vacancies.
 
-## Target role
-- **Titles in scope (surface roles matching ANY of these):**
-  1. Data Analyst
-  2. Senior Data Analyst
-  3. Analytics Engineer
-  4. Senior Analytics Engineer
-  5. Data Engineer
-  6. Senior Data Engineer
-  7. Business Intelligence (BI) Analyst / BI Developer / BI Engineer
-  8. Associate / Junior Data Analyst
-  9. Associate / Junior Data Engineer
-- **DO NOT surface:** Lead, Staff, Principal, Director, Head of Data, VP Data,
-  Chief Data Officer, or anything requiring people-management of a team.
-  *(← EDIT this drop-list if you DO want senior/lead titles.)*
-- **YOE gate:** Surface roles asking for **0–8 years** of experience. Drop roles
-  asking for 9+ years. *(← EDIT the band to match your experience.)*
-- **Title-matching note for the tailor:** The header title in the tailored
-  resume must match the JD's title verbatim. "Analytics Engineer" JD → header
-  reads "Analytics Engineer." Don't upgrade or downgrade. The summary should
-  mirror the JD's level language.
-- **Specialization:** Generalist data practitioner comfortable across SQL,
-  Python, warehouse modeling (dbt), and BI/dashboarding. When a JD lists tasks
-  that are realistically AI-augmented (SQL generation, pipeline scaffolding,
-  data-doc generation, dashboard spec drafting, data-quality test writing), the
-  tailor SHOULD weave AI fluency into the resume — framed as "uses AI to ship
-  faster," not as "AI specialist." *(← EDIT to your real specialization.)*
+Candidate baseline (used for fit notes, not a hard filter at discovery time):
 
-## Geography & work mode
-- **Remote only.** No hybrid, no on-site. *(← EDIT if you'll take hybrid.)*
-- **Eligible employer countries:** US, Canada, Europe (UK, EU, EEA), plus direct
-  company career pages of remote-friendly companies in those geos. *(← EDIT.)*
-- **Candidate location:** `<YOUR CITY>, Nigeria (WAT / UTC+1)` ← EDIT. Surface
-  roles that **explicitly accept Africa-based / global remote** OR are **silent
-  on candidate location**. Skip roles that hard-require US/Canada/EU work
-  authorization UNLESS they explicitly say "global remote / contractor OK."
-  *(This is the rule that keeps the hunt to roles a Nigeria-based candidate can
-  actually take. Edit the country if you're elsewhere.)*
-- **Working hours:** You work Nigerian business hours (WAT, ~9am–6pm). Employer
-  can be in any timezone. Surface any-timezone roles freely. ONLY skip / flag
-  roles that mandate strict overlap incompatible with WAT business hours (e.g.
-  "must work 9–5 PST," "must overlap 6+ hrs with US Pacific"). Loose overlap
-  (e.g. "2–4 hrs overlap with EU/US East") is FINE — tag `[OVERLAP-OK]`.
+- Degree: LL.B (Law), University of Ibadan, 2025
+- Class: Second Class Upper (2:1)
+- NYSC: currently serving (in progress)
+- Nationality: Nigerian, based in Nigeria
+- Open to relocation within Nigeria and to international programmes open to
+  Nigerian nationals
 
-## Employment type
-- **Both employee (W2-equivalent) AND independent-contractor roles are in
-  scope.** This starter does NOT restrict to contractor-only.
-- *(← EDIT: If you want CONTRACTOR-ONLY, change this line to: "Contractor /
-  freelance / B2B roles ONLY. Drop full-time-employee-only roles." The
-  researcher will then drop W2-only postings.)*
+## What counts as a graduate programme
 
-## Compensation floor
-- **Minimum:** USD 2,000 / month NET take-home. *(← EDIT.)*
-- Treat that as ~USD 30k–35k gross/year contractor floor (after tax + fees) or
-  ~USD 40k+ gross/year W2-equivalent.
-- Surface roles below the floor only if otherwise exceptional — flag
-  `[BELOW FLOOR]`.
-- If the JD has no comp band, mark `[COMP UNKNOWN]` and surface it.
+Surface genuine early-career programmes, NOT ordinary vacancies. A genuine
+graduate programme usually shows several of these signals:
+
+- Named as a programme, scheme, trainee intake, or graduate/analyst programme
+- Recruits a cohort or class, not a single hire
+- Targets recent graduates (often by graduation year) or early-career candidates
+- Runs on a recruitment cycle (annual or periodic intake)
+- Describes structured training, rotation, or development
+
+Include these programme types:
+
+- Graduate trainee programmes
+- Graduate analyst programmes
+- Entry-level professional positions explicitly aimed at recent graduates
+- Graduate development programmes
+- Early-career recruitment schemes
+- Management trainee / management associate programmes
+
+Exclude ordinary vacancies: a single seat to fill now, experience required, no
+cohort, no cycle. If unsure, keep it but mark it low-confidence as a genuine
+programme (see the agent's genuine-programme scoring).
+
+## Priority sectors (search these first, do not limit to them)
+
+Prioritise, in roughly this order, but do not refuse opportunities outside the
+list:
+
+1. Nigerian banks (commercial and merchant)
+2. Investment banking and private equity
+3. Oil and gas (IOCs, NNPC and subsidiaries, indigenous majors)
+4. Telecommunications (MTN, Airtel, Glo, 9mobile and similar)
+5. FMCG (Nestle, Unilever, Dangote, Flour Mills, Nigerian Breweries and similar)
+6. Consulting (the big firms and regional players)
+7. International graduate programmes open to Nigerian nationals
+
+## Geography
+
+- Nigeria (any state; note the location and whether relocation is required)
+- International programmes that explicitly accept Nigerian nationals, including
+  those offering visa sponsorship or remote entry
+
+## Eligibility fields to capture (for every programme)
+
+Capture what the official page states, and mark anything not stated as
+unverified. Never invent a requirement.
+
+- Required degree and acceptable disciplines (is Law accepted? any discipline?)
+- Minimum class of degree (e.g. Second Class Upper)
+- Graduation-year restrictions (e.g. 2023 to 2025 only)
+- NYSC requirement (completed, currently serving accepted, or not required)
+- Age limit, where stated
+- Experience required, if any
+- Citizenship and residency requirements
+- Location and relocation requirements
+
+## Recruitment cycle fields to capture
+
+Capture only what is stated or observed. Never invent a date.
+
+- Recruitment period (e.g. opens Q1 each year), when known
+- Opening date and closing date, only when actually stated
+- Current status (open, closed, upcoming, unknown)
+- Official application link
+- Date last verified
 
 ## Recency
-- The researcher verifies every role is **currently live** (it re-fetches the
-  apply URL) and re-checks the prior 2 days, dropping anything closed.
-- It does NOT, by default, drop roles by posting age. *(← EDIT: to only show
-  fresh postings, add: "Drop roles with a visible posting date older than 14
-  days." The researcher will then gate on the JD's posted date when shown.)*
 
-## Job boards in scope
-- LinkedIn (search-only via Google `site:linkedin.com/jobs`)
-- Greenhouse-hosted boards (`site:boards.greenhouse.io "<title>" remote`)
-- Ashby-hosted boards (`site:jobs.ashbyhq.com "<title>" remote`)
-- Lever-hosted boards (`site:jobs.lever.co "<title>" remote`)
-- Wellfound (formerly AngelList Talent)
-- Otta / Welcome to the Jungle
-- YC Work at a Startup
-- RemoteOK, We Work Remotely, Remotive, Himalayas, JustRemote
-- Direct company career pages for known remote-friendly, data-heavy companies
+No fixed age cap. Verify the programme is live now. A scheme known to recruit on
+a cycle can be surfaced as upcoming even when not currently open, clearly labelled
+as upcoming based on its usual timing, never as a confirmed open date.
 
-## Output cadence
-- Researcher can run **daily** (e.g. 07:00 your time via launchd/cron) or be run
-  on demand from the web app's "Run now" button.
-- Daily target: **5–10 roles** matching the profile, deduped against prior days.
-  If fewer than 5 net-new match after filtering, surface them anyway and note the
-  shortfall at the top of the file. Don't pad with low-fit roles.
-- Daily output: `~/JobHunt/postings/YYYY-MM-DD.md` — list of new roles, each
-  heading a clickable markdown link to the apply URL.
-- You review the daily file, pick roles, and trigger the tailor per-role.
+## What the system does and does not do
 
-## Application workflow
-1. Researcher → daily postings file.
-2. You pick a role, create `~/JobHunt/applications/<company>-<role-slug>/` and
-   drop the JD in `jd.md`.
-3. ATS screener reads `master/resume.md` + the JD, outputs `screener-report.md`
-   with keyword gaps + a first-cut PASS/BORDERLINE/FAIL prediction.
-4. Tailor reads JD + master resume + screener report → outputs `resume.md` and
-   `cover-letter.md` in that folder. (The web app's "Generate" button does this
-   for you.)
-5. You apply yourself.
-
-## Voice (cover letters)
-- Direct, concrete, outcomes-first. No "I'm passionate about." No "synergies."
-- One specific story per cover letter, not a tour of the resume.
-- Three short paragraphs max. Under 250 words.
-</content>
-</invoke>
+- It discovers, verifies, assesses eligibility, and tracks. It does not apply.
+- It never invents dates, requirements, or programme details.
+- It always separates confirmed facts (from the official page) from unverified
+  ones.

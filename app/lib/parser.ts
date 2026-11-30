@@ -12,6 +12,25 @@ const FRONT_MATTER_FIELDS: Record<string, keyof ParsedRole | "skip"> = {
   "**Posted:**": "posted",
   "**One-line pitch:**": "pitch",
   "**Match notes:**": "match_notes",
+  // --- Graduate-recruitment single-value fields (Phase 1) ---
+  "**Sector:**": "sector",
+  "**Programme type:**": "programme_type",
+  "**Genuine programme:**": "genuine_raw",
+  "**Relocation:**": "relocation",
+  "**Required degree:**": "required_degree",
+  "**Acceptable disciplines:**": "acceptable_disciplines",
+  "**Minimum class:**": "min_grade",
+  "**Graduation years:**": "graduation_year_rule",
+  "**NYSC:**": "nysc_rule",
+  "**Age limit:**": "age_limit",
+  "**Experience:**": "experience_required",
+  "**Citizenship / residency:**": "citizenship_residency",
+  "**Recruitment period:**": "recruitment_period",
+  "**Opens:**": "opening_date_raw",
+  "**Closes:**": "closing_date_raw",
+  "**Cycle status:**": "cycle_status",
+  "**Official link:**": "official_url",
+  "**Last verified:**": "date_last_verified",
 };
 
 const LIST_FIELDS: Record<string, keyof ParsedRole> = {
@@ -25,6 +44,9 @@ const LIST_FIELDS: Record<string, keyof ParsedRole> = {
   "**Tech / tools mentioned:**": "tech",
   "**Tech:**": "tech",
   "**AI leverage hooks:**": "ai_leverage",
+  // --- Graduate-recruitment list fields (Phase 1) ---
+  "**What the programme involves:**": "responsibilities",
+  "**Key eligibility (summary):**": "must_have",
 };
 
 export function slugify(input: string): string {

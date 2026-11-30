@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { POSTINGS_DIR, todayWAT } from "./paths";
 import { parseDigest } from "./parser";
+import { syncDigestForDate } from "./syncDb";
 import type { ParsedRole } from "./types";
 
 const DATE_FILE = /^(\d{4}-\d{2}-\d{2})\.md$/;
@@ -45,6 +46,16 @@ export async function todayDigest(): Promise<{
     exists = false;
   }
   const roles = exists ? await readDigest(date) : [];
+  // Keep the structured database in step with today's digest. Idempotent and
+  // hash-guarded, so this is a cheap no-op when nothing changed. Never let a DB
+  // hiccup break the page render.
+  if (exists) {
+    try {
+      syncDigestForDate(date);
+    } catch {
+      // ignore: the digest still renders from markdown
+    }
+  }
   return { date, roles, exists };
 }
 
