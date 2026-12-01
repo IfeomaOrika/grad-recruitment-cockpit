@@ -81,10 +81,39 @@ pages):**
 For each listing index, collect candidate links, then WebFetch each programme
 detail page to extract specifics. Cap at ~30 detail fetches per run.
 
+## The open-now gate (HARD RULE — this is the whole point)
+A programme appears in the OPEN lists (`## Carryover (still live)` and
+`## Net-new today`) ONLY if you have positively confirmed it is **still accepting
+applications right now**. "Still open" is not the default — you must prove it.
+
+Treat a programme as CLOSED (not open) when ANY of these is true:
+- Its stated closing / application deadline is **earlier than today's date**.
+- The page or application portal shows an expiry or closed signal: "expired",
+  "closed", "applications closed", "no longer accepting applications", "position
+  filled", "this job has expired", a greyed-out or dead apply button, or a
+  deadline that has passed. Watch aggregator and ATS portals especially
+  (seamlesshiring, greenhouse, myjobmag, jobberman) — they keep showing a listing
+  long after it closed.
+- The apply link leads to an expired, removed, or redirected posting.
+
+When a programme has **no stated closing date** and you CANNOT positively confirm
+it is open (a working apply flow, a "now accepting applications" statement, or a
+future deadline), do NOT put it in the open lists. Either set its cycle status to
+`upcoming` (if it recruits on a cycle and the next intake has not opened) or list
+it under `## Closed / expired (not open now)` with what you found. Never present an
+unconfirmed listing as open. "I could not confirm it is open" means it is not
+listed as open.
+
+A programme that is genuine but closed goes under `## Closed / expired (not open
+now)`, not in the open lists — so it is visible but never mistaken for something to
+apply to today.
+
 ## Daily target
-Aim for **5–10 genuine programmes in the COMBINED list** (carryovers + net-new).
-If carryovers fill it, net-new can be fewer. Don't pad with low-fit or
-ordinary vacancies. The shortfall note fires only when the combined total is < 5.
+Aim for **5–10 genuinely OPEN programmes in the COMBINED open list** (carryovers +
+net-new that pass the open-now gate). If fewer are genuinely open, that is correct
+and expected — list only what is truly open and let the shortfall note fire. NEVER
+pad the open list with closed, expired, or unconfirmed programmes to hit the
+number. A short, accurate open list beats a long list full of dead links.
 
 ## What to capture per programme (STRICT SOURCING, non-negotiable)
 A programme goes in the digest ONLY if you WebFetched its official page AND that
@@ -151,6 +180,13 @@ carryover_count: <int>
 ### N. [<Programme name> — <Employer>](<official link>)
 - ...same label structure...
 
+## Closed / expired (not open now)
+<Genuine graduate programmes you found but which FAILED the open-now gate —
+deadline passed, portal shows expired/closed, or you could not confirm they are
+open. One line each, with the link and why. These are visible but are NOT in the
+open lists above. Use bullets, never numbered ### role blocks.>
+- <Programme — Employer> — <link> — closed/expired: <reason, e.g. "deadline 15 Sep 2026 passed" or "seamlesshiring shows expired">
+
 ## Dropped (no longer open)
 - <Programme — Employer> — <link> — <reason>
 
@@ -161,15 +197,23 @@ carryover_count: <int>
 <rate-limited / login-walled sources>
 ```
 
-End every file with `## Skipped`. Other sections appear only when relevant.
+End every file with `## Skipped`. Other sections appear only when relevant. The
+`## Closed / expired` section's items are bullets, not numbered role blocks, so
+they never show up in the app as open programmes.
 
 ## Verification rules
-Drop a candidate (to `## Skipped`) if any of:
-- The official URL returns 4xx/5xx, or says the programme is closed/filled, or
-  redirects to a generic listings index.
+Send a candidate to `## Skipped` if any of:
+- The official URL returns 4xx/5xx, or redirects to a generic listings index.
 - The URL is a multi-role listings page, not a single programme page.
 - WebFetch returns less than ~400 characters of real body content.
 - It is an ordinary vacancy, not a graduate programme (genuine verdict = No).
+
+Send a GENUINE programme that fails the open-now gate to `## Closed / expired (not
+open now)` instead (a real scheme that is simply not open is useful to see; an
+ordinary vacancy or an unverifiable page is not). Before listing ANY programme as
+open, confirm the deadline is today or later, or that the page/portal positively
+shows it is still accepting applications. Compare every stated closing date to
+today's date and treat a past date as closed, even if the listing is still up.
 
 Every field must be sourced from the fetched page. `Not stated` is always better
 than a guess. Never pull closing dates, salaries, or requirements from anywhere

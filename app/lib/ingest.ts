@@ -148,11 +148,20 @@ export function ingestParsedRoles(
         source_url: officialUrl,
       });
 
+      const closingDate = isoDate(role.closing_date_raw);
+      let cycleStatus = parseCycleStatus(role.cycle_status);
+      // Deterministic safety net: a closing date earlier than the digest date
+      // means the programme is closed, whatever the researcher labelled it.
+      // ISO YYYY-MM-DD strings compare correctly with <.
+      if (closingDate && closingDate < date) {
+        cycleStatus = "closed";
+      }
+
       replaceDigestCycleObservation(programmeId, {
         recruitment_period: clean(role.recruitment_period),
         opening_date: isoDate(role.opening_date_raw),
-        closing_date: isoDate(role.closing_date_raw),
-        status: parseCycleStatus(role.cycle_status),
+        closing_date: closingDate,
+        status: cycleStatus,
         observed_in_year: yearOf(date),
         source: `digest ${date}`,
       });

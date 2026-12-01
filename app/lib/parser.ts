@@ -104,7 +104,7 @@ export function parseDigest(
   // another ## / ### heading on the same line is fine.
   const ROLE_HEADING = /^#{2,3}\s+(\d+)\.\s+\[(.+?)\]\(([^)]+)\).*$/;
   const TERMINAL_SECTION_RE =
-    /^##\s+(Skipped|Carryover dropouts|Audit notes|Sources unreachable)/i;
+    /^##\s+(Skipped|Carryover dropouts|Dropped|Closed|Expired|Audit notes|Sources unreachable)/i;
 
   type RoleStart = {
     index: number;
